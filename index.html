@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style="scroll-behavior: smooth;"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jungfrau Alpine Rail | Jungfrau Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#41474f",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1b1b1c",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed": "#d7e3f8",
+                        "secondary-fixed": "#d8e3f5",
+                        "tertiary-fixed": "#dde3ed",
+                        "surface-container-high": "#eae7e7",
+                        "on-primary-fixed": "#101c2b",
+                        "on-primary-container": "#97a4b7",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#161c23",
+                        "on-primary-fixed-variant": "#3c4858",
+                        "primary": "#182434",
+                        "on-secondary-fixed": "#111c29",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d8e3f5",
+                        "on-background": "#1b1b1c",
+                        "secondary-fixed-dim": "#bcc7d8",
+                        "on-tertiary-container": "#9da3ad",
+                        "error": "#ba1a1a",
+                        "background": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "surface-tint": "#535f71",
+                        "tertiary-fixed-dim": "#c1c7d1",
+                        "surface-container-highest": "#e5e2e1",
+                        "inverse-primary": "#bbc7db",
+                        "on-surface-variant": "#44474c",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed-variant": "#3d4856",
+                        "surface-container": "#f0eded",
+                        "surface": "#fcf9f8",
+                        "on-secondary-container": "#5a6574",
+                        "tertiary-container": "#343a42",
+                        "tertiary": "#1e242c",
+                        "on-error": "#ffffff",
+                        "secondary": "#545f6e",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline-variant": "#c5c6cc",
+                        "primary-container": "#2e3a4a",
+                        "outline": "#75777d",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#bbc7db",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dcd9d9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; }
+        .swiss-grid { background-image: radial-gradient(#c5c6cc 1px, transparent 1px); background-size: 48px 48px; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); border: 1px solid #c8ced8; }
+        .nav-link-active {
+            color: #182434 !important;
+            border-bottom: 2px solid #182434;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width mx-auto">
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-6" id="main-nav">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-all duration-200" data-nav-id="routes" href="#routes">Routes</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-all duration-200" data-nav-id="tickets" href="#tickets">Tickets</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-all duration-200" data-nav-id="accessibility" href="#accessibility">Accessibility</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-all duration-200" data-nav-id="contact" href="#contact">Contact</a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-all duration-200" data-nav-id="live-status" href="#live-status">Live Status</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 cursor-pointer hover:bg-surface-container-low transition-colors rounded">search</button>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-md text-label-md rounded-sm cursor-pointer active:opacity-80 transition-all">Sign In</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[80vh] min-h-[600px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A panoramic wide-angle photograph of the majestic Swiss Alps, featuring snow-capped peaks against a clear, deep blue sky. In the foreground, a vibrant red modern cogwheel train winds through lush green alpine meadows and scattered pine trees. The lighting is crisp and bright, characteristic of high-altitude mountain environments, creating a mood of efficient, high-end mountain travel and serenity. The overall aesthetic is clean, sharp, and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_5Ov16-0unF96WpvCGndh_CmPTLbZzqZSb7PZxZ_L5eT_Uv7m19xgkUtPcSMQ0vACnnKamd--98X9BavgoCEt17ScFvVQ5MCYFkxA9ukxNzPMzYtnYxSlkNr5KwlOYCNtWIlwgUfd6rNAZm4NqpA0Qjp_VXA-ixydDVRNBYJbrryyuWrqOcqZkmXuXayNkwHwcks9S9YJjkg2k1LHHSO_tjvAAU4AqmghYcuft_I79oruTvEpKzixF1_spinUcZi5rAXWpC3jjbG_F5U"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-gutter max-w-max-width mx-auto w-full">
+<div class="max-w-2xl text-on-primary">
+<h1 class="font-display-lg text-display-lg mb-6 leading-tight">Jungfrau Alpine Rail</h1>
+<p class="font-body-lg text-body-lg opacity-90 mb-8 max-w-xl">Modern alpine railway transportation connecting the main destinations of the Jungfrau region through an efficient and accessible rail network.</p>
+<div class="flex gap-4">
+<button class="bg-on-primary text-primary px-8 py-4 font-label-md text-label-md rounded-sm hover:bg-surface transition-colors shadow-lg">Explore Routes</button>
+<button class="border border-on-primary text-on-primary px-8 py-4 font-label-md text-label-md rounded-sm hover:bg-white/10 transition-colors backdrop-blur-sm">View Schedule</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Destinations - Bento Grid Layout -->
+<section class="py-24 px-gutter max-w-max-width mx-auto scroll-mt-20" id="routes">
+<div class="mb-12">
+<span class="font-label-sm text-label-sm text-primary-container tracking-[0.2em] uppercase">The Network</span>
+<h2 class="font-headline-lg text-headline-lg mt-2">Main Destinations</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[800px]">
+<!-- Interlaken -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-sm border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking aerial view of Interlaken, Switzerland, nestled between the turquoise waters of Lake Brienz and Lake Thun. The town's historic buildings and green spaces are sharply detailed under a brilliant midday sun. The distant snow-capped Bernese Oberland mountains provide a dramatic and pristine backdrop. The atmosphere is one of sophisticated tranquility and precise Swiss engineering within a natural paradise." src="https://lh3.googleusercontent.com/aida/AP1WRLue03rjc0FL5M8kay2sehvQ9jju8ZjHIWwWlVfSZRwAlCO5fwu3OrVYOlKcGaNpDORK3T11VBJWEnB_82feIqHP8w6wst2D1t1NrnDixvApEcO06v_NZIETrWMQklraLeRMNqYw2xW9xtzKazsMXGYjAS2A9LKb5BHBHk3u8lTrLwBmmzDH5sxe7PAtux41ZFaOaW04NXURKU7H-8GyEgxb2B59duV_AkkcGLv90X0Ugg-rRR3d8MJP-yo" style="transform: scale(1);"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-white font-headline-md text-headline-md">Interlaken</h3>
+<p class="text-white/80 font-body-md text-body-md mt-2">The gateway to the Bernese Oberland.</p>
+</div>
+</div>
+<!-- Grindelwald -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-sm border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A stunning view of the Grindelwald valley, featuring traditional Swiss chalets dotting the emerald green slopes beneath the sheer north face of the Eiger mountain. The lighting is soft morning sun, highlighting the textures of the rock and the vibrant meadows. The image conveys a sense of peaceful, high-altitude living and mountaineering heritage, aligned with a premium travel experience." src="https://lh3.googleusercontent.com/aida/AP1WRLsuYpsBkNstFg9G3FjBCCroQqa9BO18W5fKs8eq1KTHW47LJxXgY0sXR6hIM7-NNET8VUEl1SCjorpB6RyYqtyGjmyLc02cVbvgu0IswHHE6rT637G8pXW2_syWSCfE-mdOaAvQtWwYJKKfkH5k-0o9D1Xa8a11K-FHRDaXDxxi43m7g8EWto1uCDD_qIn0HCin20sd_gpfhfM6KFyDpoLgWPvW7K4QpYFGCvTFbni194ORLTjIGwSYzbBQ" style="transform: scale(1);"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-white font-headline-md text-headline-md">Grindelwald</h3>
+</div>
+</div>
+<!-- Wengen -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-sm border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="The car-free village of Wengen perched on a sunny terrace high above the Lauterbrunnen valley. Traditional wooden architecture contrasts beautifully with the sharp, white peaks of the Jungfrau massif in the background. The mood is exceptionally calm and exclusive, showcasing the high-standard, organized nature of Swiss mountain resorts." src="https://lh3.googleusercontent.com/aida/AP1WRLtSlkiy_m1mofMC_hwC3_D3Du4Yp5zF2ECB0FkkjKHx677LR9-96RcHiUDJB3rkz3snsJPx4p43NC-GpLd0VkSrk4rcOTueEsaYya2PnJTJUzJAu-l0FD6XpQ8zTeXuEqYownXaeHgQdXFozo87_bFESvyYGCoNXb6UNEbGFsWwyI4tlG6O-DenXx7xP1tvAe_ePjDb0zQhCsEn3s6Hd4JMNg9s8PI6mxwyTnCBOqzCINrh3XvCIzzGmfT0" style="transform: scale(1);"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-white font-headline-md text-headline-md">Wengen</h3>
+</div>
+</div>
+<!-- Kleine Scheidegg -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-sm border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Kleine Scheidegg mountain pass station, showing the iconic red Jungfraubahn trains ready for departure against the massive glaciated faces of the Eiger, Mönch, and Jungfrau. The scene is bathed in cold, high-contrast alpine light, emphasizing the rugged terrain and the technical prowess of the railway. The visual style is professional, documenting the heart of the alpine rail network." src="https://lh3.googleusercontent.com/aida/AP1WRLtZobHQdMwxmnC4WQCUb8e-WZQ8PMBRFWQzbCw7j219i45tZbafBK82wRJ0xdLOtGAs96RC2hfYD1G_CG_MbjNKxS6gEFASOdy1E-duDi77cZpPsPLs-8wsjECr_k-GppLaH9zpJpgW83n1gs6uijYCZAFCPX2vQ-cwAvkdIgG4dgl2gjuyhwmKan36pelbFwrS0U3o2VSfL02M1E-u84Qs32xdh1zYXtIt3dZbyWe7aMou1jVnVL6eKE8" style="transform: scale(1);"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-white font-headline-md text-headline-md">Kleine Scheidegg</h3>
+</div>
+</div>
+<!-- Jungfraujoch -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-sm border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="The Top of Europe at Jungfraujoch, featuring the Sphinx Observatory perched on a sharp ridge of rock and ice, surrounded by a vast world of white glaciers and dark blue sky. The environment is extreme yet sophisticated, representing the pinnacle of European mountain tourism. High-key lighting emphasizes the pristine snow and the modernist observatory architecture." src="https://lh3.googleusercontent.com/aida/AP1WRLvns6HVuKYoeZIUdoAPWnMpFhqy0MTOe6Vhplbd7haBGyfsH_7kSmHnEjDd5S5ouWDX2KJ70_RIOcQJXejzHHwb4qpm4aQkECh3Aw3lXbn5k5Bc7n5zr0TNNjF9Jo1l4kcIXlk5taYdVlawEsGL1Se4maCKVIwspjvh5E8Eockmfig6c-Bv_yEGT0OqWR1ipR1CxG-oAwijeWyJcSD-ynGIBLn9jBT_DKISZnWXfS999_Fxh9yPsV6aMMI" style="transform: scale(1);"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-white font-headline-md text-headline-md">Jungfraujoch</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Network Map & Stations -->
+<section class="bg-surface-container-low py-24 border-y border-outline-variant swiss-grid">
+<div class="px-gutter max-w-max-width mx-auto flex flex-col lg:flex-row gap-16">
+<!-- Map -->
+<div class="lg:w-2/3">
+<div class="mb-8">
+<span class="font-label-sm text-label-sm text-primary-container tracking-[0.2em] uppercase">System Diagram</span>
+<h2 class="font-headline-lg text-headline-lg mt-2">Railway Network Map</h2>
+</div>
+<div class="bg-white p-4 border border-outline-variant shadow-sm rounded-sm">
+<img alt="Railway Network Map" class="w-full h-auto" data-location="Jungfrau Region" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMCsDsvN7pQbORfCGUA9sV40J3o4xvgiLSGidur4mMvMbXGi13siG3A4Dmxii9zaYoa8mcabYm8MXOzSMZ-bMdBEJla15TLXO55QsRD6y5J5piLJjb4vkBZFMXhU72gvfxCtoy5p2JrVzq9lel3d1V7oJkdM6Xfr7qFGbVDpe94G9FPjXZdT1Ecnqw5dm7qceghFdZbmw8UoHZVShZ_0PvmwVDVefnbNgz8bACxmnEnjX8bFkUcQeWVsu33PW3NiveD2wnwtScqung1tU"/>
+</div>
+</div>
+<!-- Stations List -->
+<div class="lg:w-1/3 flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md mb-8">Main Stations</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white border-b border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-primary">Interlaken Ost</span>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white border-b border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-primary">Grindelwald</span>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white border-b border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-primary">Wengen</span>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white border-b border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-primary">Kleine Scheidegg</span>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white border-b border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md text-primary">Jungfraujoch</span>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+<div class="mt-8 p-6 bg-primary text-on-primary rounded-sm scroll-mt-24" id="live-status">
+<p class="font-label-md text-label-md mb-2">Network Status</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+<span class="font-body-md text-body-md">All lines operating normally</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Schedule -->
+<section class="py-24 px-gutter max-w-max-width mx-auto scroll-mt-20" id="tickets">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+<div>
+<span class="font-label-sm text-label-sm text-primary-container tracking-[0.2em] uppercase">Time Table</span>
+<h2 class="font-headline-lg text-headline-lg mt-2">Service Schedule</h2>
+<p class="font-body-md text-body-md text-secondary mt-4">Frequency every 30 minutes. Timetable subject to seasonal changes.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-high text-primary px-4 py-2 font-label-md text-label-md rounded-sm border border-outline-variant hover:bg-surface-variant transition-colors">Download PDF</button>
+<button class="bg-primary text-on-primary px-4 py-2 font-label-md text-label-md rounded-sm hover:opacity-90 transition-all">Today's Live Board</button>
+</div>
+</div>
+<div class="overflow-hidden border border-outline-variant rounded-sm bg-white">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-6 font-label-md text-label-md text-primary">Departure</th>
+<th class="p-6 font-label-md text-label-md text-primary">From</th>
+<th class="p-6 font-label-md text-label-md text-primary">To</th>
+<th class="p-6 font-label-md text-label-md text-primary">Platform</th>
+<th class="p-6 font-label-md text-label-md text-primary">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-6 font-body-md text-body-md font-semibold">06:00</td>
+<td class="p-6 font-body-md text-body-md">Interlaken Ost</td>
+<td class="p-6 font-body-md text-body-md">Grindelwald</td>
+<td class="p-6 font-body-md text-body-md">Track 2</td>
+<td class="p-6 text-green-600 font-label-md">On Time</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-6 font-body-md text-body-md font-semibold">06:30</td>
+<td class="p-6 font-body-md text-body-md">Grindelwald</td>
+<td class="p-6 font-body-md text-body-md">Kleine Scheidegg</td>
+<td class="p-6 font-body-md text-body-md">Track 1</td>
+<td class="p-6 text-green-600 font-label-md">On Time</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-6 font-body-md text-body-md font-semibold">07:00</td>
+<td class="p-6 font-body-md text-body-md">Wengen</td>
+<td class="p-6 font-body-md text-body-md">Kleine Scheidegg</td>
+<td class="p-6 font-body-md text-body-md">Track 1</td>
+<td class="p-6 text-green-600 font-label-md">On Time</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-6 font-body-md text-body-md font-semibold">07:40</td>
+<td class="p-6 font-body-md text-body-md">Kleine Scheidegg</td>
+<td class="p-6 font-body-md text-body-md">Jungfraujoch</td>
+<td class="p-6 font-body-md text-body-md">Track 3</td>
+<td class="p-6 text-green-600 font-label-md">On Time</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Accessibility -->
+<section class="py-24 bg-primary text-on-primary scroll-mt-10" id="accessibility">
+<div class="px-gutter max-w-max-width mx-auto">
+<div class="text-center mb-16">
+<span class="font-label-sm text-label-sm opacity-60 tracking-[0.2em] uppercase">Inclusion</span>
+<h2 class="font-headline-lg text-headline-lg mt-2">Accessibility Standards</h2>
+<p class="font-body-lg text-body-lg opacity-80 mt-4 max-w-2xl mx-auto">We are committed to providing a barrier-free experience for all travelers across our entire network.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+<div class="flex flex-col items-center text-center p-6 border border-on-primary/20 rounded-sm hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary-fixed">accessible</span>
+<h4 class="font-label-md text-label-md">Wheelchair access</h4>
+</div>
+<div class="flex flex-col items-center text-center p-6 border border-on-primary/20 rounded-sm hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary-fixed">signpost</span>
+<h4 class="font-label-md text-label-md">Clear signage</h4>
+</div>
+<div class="flex flex-col items-center text-center p-6 border border-on-primary/20 rounded-sm hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary-fixed">visibility</span>
+<h4 class="font-label-md text-label-md">High contrast readability</h4>
+</div>
+<div class="flex flex-col items-center text-center p-6 border border-on-primary/20 rounded-sm hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary-fixed">volume_up</span>
+<h4 class="font-label-md text-label-md">Audio information</h4>
+</div>
+<div class="flex flex-col items-center text-center p-6 border border-on-primary/20 rounded-sm hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-4xl mb-4 text-secondary-fixed">map</span>
+<h4 class="font-label-md text-label-md">Simple navigation</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant scroll-mt-20" id="contact">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-gutter max-w-max-width mx-auto gap-8">
+<div class="flex flex-col gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant max-w-xs">
+                    © 2026 Jungfrau Alpine Rail. Member of Jungfrau Connect Group.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Legal Notice</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Sustainability Report</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Career</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all" href="#">Sitemap</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined p-2 border border-outline-variant rounded-full text-primary hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">share</span>
+<span class="material-symbols-outlined p-2 border border-outline-variant rounded-full text-primary hover:bg-primary hover:text-on-primary transition-colors cursor-pointer">mail</span>
+</div>
+</div>
+</footer>
+<script>
+    // Intersection Observer for Active Navigation Links
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('#main-nav a');
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-link-active');
+                    link.classList.add('text-secondary');
+                    
+                    if (link.getAttribute('data-nav-id') === id) {
+                        link.classList.add('nav-link-active');
+                        link.classList.remove('text-secondary');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+
+    // Simple interactive effect for destination cards
+    document.querySelectorAll('.group').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const img = card.querySelector('img');
+            if(img) img.style.transform = 'scale(1.05)';
+        });
+        card.addEventListener('mouseleave', () => {
+            const img = card.querySelector('img');
+            if(img) img.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body></html>
